@@ -71,7 +71,7 @@ describe("Homepage", () => {
   })
 
   it("ensure the contact me form is working", () => {
-    cy.intercept("POST", Cypress.env("PUBLIC_CONTACT_ME_API"), {
+    cy.intercept("POST", Cypress.expose("PUBLIC_CONTACT_ME_API"), {
       statusCode: 200,
       body: {
         message: "Message sent successfully"

@@ -7,11 +7,13 @@ import Atmosphere from "./scene/Atmosphere"
 import Avatar from "./scene/Avatar"
 import CameraRig from "./scene/CameraRig"
 import Fixtures from "./scene/Fixtures"
+import LogoStands from "./scene/LogoStands"
 import Interactions from "./scene/Interactions"
 import Journal from "./scene/Journal"
 import Lighting from "./scene/Lighting"
 import MonitorScreen, { monitorPreset } from "./scene/MonitorScreen"
 import Outside from "./scene/Outside"
+import PhotoFrame from "./scene/PhotoFrame"
 import Quality, { initialTier } from "./scene/Quality"
 import { usePlaceholderRoom } from "./scene/Placeholder"
 import Rubik from "./scene/Rubik"
@@ -62,6 +64,8 @@ function RoomContent({ room, withOutside = false }: { room: RoomAsset; withOutsi
       <MonitorScreen scene={room.scene} />
       <Screens scene={room.scene} />
       <Fixtures scene={room.scene} />
+      <LogoStands scene={room.scene} />
+      <PhotoFrame scene={room.scene} />
       <Avatar scene={room.scene} presets={presets} />
       <Quality />
     </>

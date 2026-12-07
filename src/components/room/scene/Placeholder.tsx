@@ -241,7 +241,22 @@ const BOXES: BoxSpec[] = [
 
   // Decor
   { name: "deco_wardrobe", center: [-1.45, 2.2, 0.95], size: [1.0, 0.55, 1.9], color: WOOD },
-  { name: "deco_landmark_mini", center: [-1.45, 2.2, 2.0], size: [0.1, 0.1, 0.2], color: "#c9a227" },
+  {
+    name: "int_logo_hacktiv8",
+    center: [-1.6, 2.2, 1.909],
+    size: [0.11, 0.11, 0.018],
+    color: WOOD,
+    userData: { link: "hacktiv8" },
+    children: [{ name: "int_logo_hacktiv8_spin", center: [-1.6, 2.2, 2.04], size: [0.24, 0.006, 0.18], color: "#e8622c" }]
+  },
+  {
+    name: "int_logo_ut",
+    center: [-1.3, 2.2, 1.909],
+    size: [0.11, 0.11, 0.018],
+    color: WOOD,
+    userData: { link: "ut" },
+    children: [{ name: "int_logo_ut_spin", center: [-1.3, 2.2, 2.04], size: [0.24, 0.006, 0.18], color: "#1f4e9e" }]
+  },
   { name: "deco_painting", center: [-1.9875, -0.7, 1.55], size: [0.025, 0.7, 0.5], color: "#6a8caf" },
   { name: "deco_bed", center: [0.95, -1.95, 0.225], size: [2.0, 1.0, 0.45], color: "#dfe7f2" },
   { name: "deco_rug", center: [0.1, 0.3, 0.005], size: [1.8, 1.3, 0.01], color: "#c8553d" },

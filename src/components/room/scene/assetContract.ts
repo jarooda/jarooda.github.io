@@ -57,6 +57,11 @@ export const ROOM_NODES = [
   "int_whiteboard_surface",
   "deco_whiteboard_tray",
   "int_sticky_note_template",
+  // Decor
+  "int_logo_hacktiv8",
+  "int_logo_hacktiv8_spin",
+  "int_logo_ut",
+  "int_logo_ut_spin",
   // Markers
   "spawn_avatar",
   "trigger_desk",

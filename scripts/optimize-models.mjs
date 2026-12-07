@@ -14,6 +14,10 @@ const OUT = join("public", "models")
 // origins by name as required by the asset contract.
 const NON_POSITION = /^(NORMAL|TANGENT|TEXCOORD_\d+|COLOR_\d+|JOINTS_\d+|WEIGHTS_\d+)$/
 
+// Texture names of the logo stands (int_logo_*).
+const LOGO = /^(hacktiv8|ut)/
+const NOT_LOGO = /^(?!hacktiv8|ut)/
+
 await MeshoptEncoder.ready
 await MeshoptDecoder.ready
 
@@ -33,8 +37,10 @@ for (const name of readdirSync(SRC).filter((f) => f.endsWith(".glb"))) {
   await document.transform(
     reorder({ encoder: MeshoptEncoder }),
     quantize({ pattern: NON_POSITION, patternTargets: /^NORMAL$/ }),
+    // Logo artwork is shown small, so it can be resized and lossy.
+    textureCompress({ encoder: sharp, targetFormat: "webp", pattern: LOGO, resize: [512, 512], quality: 85 }),
     // The palette texture relies on exact colors, so WebP must stay lossless.
-    textureCompress({ encoder: sharp, targetFormat: "webp", lossless: true })
+    textureCompress({ encoder: sharp, targetFormat: "webp", pattern: NOT_LOGO, lossless: true })
   )
 
   document

@@ -5,6 +5,7 @@ type AssetMap = Record<string, string>
 declare global {
   interface Window {
     __roomPreload?: Promise<AssetMap>
+    __roomPhoto?: Promise<HTMLImageElement | null>
   }
 }
 
