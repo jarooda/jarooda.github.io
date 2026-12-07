@@ -7,7 +7,7 @@ export default defineConfig({
   e2e: {
     baseUrl: "http://localhost:4321",
     supportFile: false,
-    env: {
+    expose: {
       PUBLIC_CONTACT_ME_API,
       PUBLIC_WEATHER_API
     }

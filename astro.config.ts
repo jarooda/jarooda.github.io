@@ -37,12 +37,10 @@ export default defineConfig({
     react(),
     sitemap(),
     sentry({
-      sourceMapsUploadOptions: {
-        org: SENTRY_ORG,
-        project: SENTRY_PROJECT,
-        authToken: SENTRY_AUTH_TOKEN,
-        telemetry: false
-      }
+      org: SENTRY_ORG,
+      project: SENTRY_PROJECT,
+      authToken: SENTRY_AUTH_TOKEN,
+      telemetry: false
     })
   ],
 

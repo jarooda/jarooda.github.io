@@ -2,7 +2,7 @@ import "cypress-wait-until"
 
 // V3: live weather (07-rencana-v3.md §5). The API is intercepted so the mapping (all condition
 // groups) and the failure path are deterministic, independent of the real weather in Semarang.
-const WEATHER_URL = Cypress.env("PUBLIC_WEATHER_API")
+const WEATHER_URL = Cypress.expose("PUBLIC_WEATHER_API")
 
 function openRoom() {
   cy.clearAllLocalStorage()
