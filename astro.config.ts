@@ -32,7 +32,7 @@ export default defineConfig({
   },
 
   integrations: [
-    icon(),
+    icon({ iconDir: "src/assets/icons" }),
     mdx(),
     react(),
     sitemap(),
