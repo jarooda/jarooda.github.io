@@ -19,41 +19,43 @@ const restPosts = newestPosts.slice(1)
       <h1 class="mb-4">Blog</h1>
     </div>
     <main class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div
-        class="post bg-no-repeat bg-cover rounded-lg group first-post opacity-0"
-        style={`--bg-image: url("${firstPost.data.heroImage}")`}
-      >
+      {firstPost && (
         <div
-          class="flex flex-col justify-end md:text-gray-200 dark:md:text-gray-300 p-0 md:p-4 pb-4 h-full md:rounded-lg md:backdrop-brightness-50 dark:md:backdrop-brightness-[0.3] md:group-hover:backdrop-blur-sm border-b border-white dark:border-gray-600 md:border-b-0 transition-colors duration-200"
+          class="post bg-no-repeat bg-cover rounded-lg group first-post opacity-0"
+          style={`--bg-image: url("${firstPost.data.heroImage}")`}
         >
-          <a
-            data-test="first-blog"
-            href={`/blog/${firstPost.id}/`}
-            class="group w-full"
+          <div
+            class="flex flex-col justify-end md:text-gray-200 dark:md:text-gray-300 p-0 md:p-4 pb-4 h-full md:rounded-lg md:backdrop-brightness-50 dark:md:backdrop-brightness-[0.3] md:group-hover:backdrop-blur-sm border-b border-white dark:border-gray-600 md:border-b-0 transition-colors duration-200"
           >
-            <h2
-              class="font-semibold text-md md:text-2xl mb-2 group-hover:underline underline-offset-4"
+            <a
+              data-test="first-blog"
+              href={`/blog/${firstPost.id}/`}
+              class="group w-full"
             >
-              {firstPost.data.title}
-            </h2>
-            <p class="text-sm">
-              {firstPost.data.description}
-            </p>
-          </a>
-          <div class="flex gap-2 my-2 flex-wrap">
-            {
-              firstPost.data.tags.map((tag: string) => (
-                <a
-                  href={`/tags/${tag}`}
-                  class="text-xs md:text-sm hover:underline underline-offset-2"
-                >
-                  #{tag}
-                </a>
-              ))
-            }
+              <h2
+                class="font-semibold text-md md:text-2xl mb-2 group-hover:underline underline-offset-4"
+              >
+                {firstPost.data.title}
+              </h2>
+              <p class="text-sm">
+                {firstPost.data.description}
+              </p>
+            </a>
+            <div class="flex gap-2 my-2 flex-wrap">
+              {
+                firstPost.data.tags.map((tag: string) => (
+                  <a
+                    href={`/tags/${tag}`}
+                    class="text-xs md:text-sm hover:underline underline-offset-2"
+                  >
+                    #{tag}
+                  </a>
+                ))
+              }
+            </div>
           </div>
         </div>
-      </div>
+      )}
       <div class="grid grid-cols-1 gap-4">
         {
           restPosts.map((post) => (
