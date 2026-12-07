@@ -2,6 +2,7 @@ import { Html } from "@react-three/drei"
 import type { ThreeEvent } from "@react-three/fiber"
 import { useEffect, useMemo, useRef, useState } from "react"
 import * as THREE from "three"
+import { isRoomLink, roomLinks, type RoomLinkId } from "../../../data/roomLinks"
 import { labels } from "../labels"
 import { SECTION_ZONE, isSection, zoneTarget, type SectionId, type ZoneId } from "../sections"
 import { useRoomStore, type FixtureTarget } from "../store"
@@ -13,6 +14,7 @@ type Target =
   | { kind: "zone"; zone: ZoneId; key: ZoneId; nodes: THREE.Object3D[] }
   | { kind: "section"; section: SectionId; key: THREE.Object3D; nodes: THREE.Object3D[] }
   | { kind: "fixture"; fixture: FixtureTarget; key: THREE.Object3D; nodes: THREE.Object3D[] }
+  | { kind: "link"; link: RoomLinkId; key: THREE.Object3D; nodes: THREE.Object3D[] }
 
 // Room objects outside the zones that the avatar uses (the bed has no section, V2).
 const FIXTURE_NODE: Record<FixtureTarget, string> = { switch: "int_switch", window: "int_window", bed: "deco_bed" }
@@ -28,6 +30,8 @@ function resolveTarget(hit: THREE.Object3D, mode: string, view: string, groups: 
     const section = node.userData.section
     if (mode === "roam" && (section === "switch" || section === "window")) return { kind: "fixture", fixture: section, key: node, nodes: [node] }
     if (mode === "roam" && node.name === FIXTURE_NODE.bed) return { kind: "fixture", fixture: "bed", key: node, nodes: [node] }
+    // Logo stands open their page directly, without walking there.
+    if (mode === "roam" && isRoomLink(node.userData.link)) return { kind: "link", link: node.userData.link, key: node, nodes: [node] }
     if (mode === "zoom" && node.userData.zone_root) return null
     if (mode === "zoom" && isSection(node.userData.section) && SECTION_ZONE[node.userData.section] === view) {
       return { kind: "section", section: node.userData.section, key: node, nodes: [node] }
@@ -39,6 +43,7 @@ function resolveTarget(hit: THREE.Object3D, mode: string, view: string, groups: 
 const labelOf = (target: Target) => {
   if (target.kind === "zone") return labels[target.zone]
   if (target.kind === "fixture") return labels[target.fixture]
+  if (target.kind === "link") return roomLinks[target.link].label
   return (target.key.userData.label as string | undefined) ?? labels[target.section]
 }
 
@@ -107,6 +112,10 @@ export default function Interactions({ scene }: { scene: THREE.Object3D }) {
     // A zone clicked in the room: the avatar walks there first (decision 7).
     if (target.kind === "zone") return travelTo(zoneTarget(target.zone))
     if (target.kind === "fixture") return useFixture(target.fixture)
+    if (target.kind === "link") {
+      window.open(roomLinks[target.link].url, "_blank", "noopener,noreferrer")
+      return
+    }
     const { projectId, seeAll } = target.key.userData
     // Sticky notes: a project note opens its detail, the last note goes to the full list page.
     if (seeAll) window.location.assign("/projects")
@@ -143,7 +152,9 @@ export default function Interactions({ scene }: { scene: THREE.Object3D }) {
     if (!hovered) return null
     const box = new THREE.Box3()
     hovered.nodes.forEach((node) => box.expandByObject(node))
-    return new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2)
+    // The logo stands are near the top of the screen, where the menu would cover a label above them.
+    const y = hovered.kind === "link" ? box.min.y : box.max.y
+    return new THREE.Vector3((box.min.x + box.max.x) / 2, y, (box.min.z + box.max.z) / 2)
   }, [hovered])
 
   return (
@@ -157,7 +168,7 @@ export default function Interactions({ scene }: { scene: THREE.Object3D }) {
       />
       {hovered && labelPosition && (
         <Html position={labelPosition} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-          <span className="room-label">{labelOf(hovered)}</span>
+          <span className="room-label" style={hovered.kind === "link" ? { transform: "translateY(170%)" } : undefined}>{labelOf(hovered)}</span>
         </Html>
       )}
     </>

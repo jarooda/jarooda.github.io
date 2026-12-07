@@ -107,6 +107,16 @@ const config = {
     )
     window.__roomPreload.catch(function () {})
 
+    // Random photo for the frame above the TV (PhotoFrame.tsx), a new one per visit. It loads
+    // alongside the models but never delays the room: null means "keep the modeled painting".
+    window.__roomPhoto = new Promise(function (resolve) {
+      var photo = new Image()
+      photo.crossOrigin = "anonymous"
+      photo.onload = function () { resolve(photo) }
+      photo.onerror = function () { resolve(null) }
+      photo.src = "https://picsum.photos/seed/" + Math.random().toString(36).slice(2) + "/640/420"
+    })
+
     function toClassic() {
       try { sessionStorage.setItem(config.fallbackKey, "slow") } catch (e) {}
       location.replace(config.classicUrl)
