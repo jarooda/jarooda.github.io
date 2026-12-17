@@ -16,7 +16,7 @@ function Blog() {
           </li>
         ))}
       </ul>
-      <a href="/blog" className="self-end text-sm font-semibold hover:underline">
+      <a href="/blog/" className="self-end text-sm font-semibold hover:underline">
         All posts
       </a>
     </div>
@@ -66,7 +66,7 @@ function Talks() {
           </ul>
         </article>
       ))}
-      <a href="/talks" className="self-end text-sm font-semibold hover:underline">
+      <a href="/talks/" className="self-end text-sm font-semibold hover:underline">
         All talks
       </a>
     </div>

@@ -3,5 +3,7 @@
 User-agent: *
 Disallow: /404.html
 Disallow: /demo/
-Disallow: /collections
-Disallow: /friend-code
+# 3D models for the homepage room. Scripts, styles and fonts stay crawlable: Google needs them to render pages.
+Disallow: /models/
+
+Sitemap: https://www.jaluwibowo.id/sitemap-index.xml

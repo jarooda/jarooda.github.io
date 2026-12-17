@@ -5,11 +5,13 @@ interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	/** Path of the preferred URL when it is not this page. */
+	canonicalPath?: string;
+	noindex?: boolean;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const { title, description, image = 'https://cdn.jaluwibowo.id/assets/logo-1600x1600.png' } = Astro.props;
+const { title, description, image = 'https://cdn.jaluwibowo.id/assets/logo-1600x1600.png', canonicalPath, noindex = false } = Astro.props;
+const canonicalURL = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 ---
 <!-- Global Metadata -->
 <meta charset="utf-8" />
@@ -65,6 +67,7 @@ const { title, description, image = 'https://cdn.jaluwibowo.id/assets/logo-1600x
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>

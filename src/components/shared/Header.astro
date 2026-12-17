@@ -15,15 +15,15 @@ const isHomePage = Astro.url.pathname.replace(/\/$/, '') === '/classic';
 
 function getLinks (hasHome: boolean) {
   const links = [
-    { href: '/about', label: 'About Me' },
-    { href: '/talks', label: 'Talks' },
-    { href: '/projects', label: 'Projects' },
-    { href: '/blog', label: 'Blog' },
+    { href: '/about/', label: 'About Me' },
+    { href: '/talks/', label: 'Talks' },
+    { href: '/projects/', label: 'Projects' },
+    { href: '/blog/', label: 'Blog' },
   ]
 
   if (hasHome) {
     // The 2D home; the 3D room (/) is reached with "Enter the room".
-    links.unshift({ href: '/classic', label: 'Home' });
+    links.unshift({ href: '/classic/', label: 'Home' });
   }
 
   return links;
@@ -182,7 +182,7 @@ function getLinks (hasHome: boolean) {
 	<nav class="flex items-center justify-between px-4 py-4 w-full h-16">
 		<!-- Desktop Navigation -->
 		<div class="hidden md:flex gap-9 items-center">
-			<a href="/classic" class="inline-flex items-center text-gray-900 dark:text-white" aria-label="Home">
+			<a href="/classic/" class="inline-flex items-center text-gray-900 dark:text-white" aria-label="Home">
 				<JaluLogoIcon class="h-8 w-8" />
 			</a>
       {getLinks(false).map(link => (
@@ -202,7 +202,7 @@ function getLinks (hasHome: boolean) {
 			</button>
 			
 			<!-- Mobile Logo (centered) -->
-			<a href="/classic" class="absolute left-1/2 -translate-x-1/2 text-gray-900 dark:text-white" aria-label="Home">
+			<a href="/classic/" class="absolute left-1/2 -translate-x-1/2 text-gray-900 dark:text-white" aria-label="Home">
 				<JaluLogoIcon class="h-8 w-8" />
 			</a>
 			

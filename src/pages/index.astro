@@ -53,6 +53,35 @@ const title = `${SITE_TITLE} - Frontend Developer`
     font-family: "Lato", sans-serif;
   }
 
+  /* Crawlers (RoomGate.astro): plain readable page instead of the 3D scene. */
+  .room-static,
+  .room-static body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .room-static .room-splash,
+  .room-static .room-background {
+    display: none;
+  }
+
+  .room-static #room-content {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    max-width: 64rem;
+    color: #374151;
+    padding: 1.5rem;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .dark.room-static #room-content {
+    color: #d1d5db;
+  }
+
   .room-background {
     position: fixed;
     inset: 0;

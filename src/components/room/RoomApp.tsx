@@ -100,7 +100,14 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 const announceReady = () => void window.dispatchEvent(new Event("room:ready"))
 
+// RoomGate.astro marks crawlers "static": they read the server-rendered RoomContent instead.
+const isStatic = (window as { __roomGate?: string }).__roomGate === "static"
+
 export default function RoomApp({ data }: { data: RoomData }) {
+  return isStatic ? null : <Room data={data} />
+}
+
+function Room({ data }: { data: RoomData }) {
   useHashSync()
   useWeatherPolling()
   useEffect(() => useRoomStore.getState().setTier(initialTier()), [])
