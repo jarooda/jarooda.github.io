@@ -14,15 +14,17 @@ type AstroProps = CollectionEntry<"blog">
 interface Props {
   posts: AstroProps[]
   header: string
+  description?: string
+  noindex?: boolean
 }
-const { posts, header } = Astro.props
+const { posts, header, description = SITE_DESCRIPTION, noindex = false } = Astro.props
 const title = `${header} - ${SITE_TITLE}`
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={SITE_DESCRIPTION} />
+    <BaseHead title={title} description={description} noindex={noindex} />
     <ClientRouter />
   </head>
   <body class="bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 transition-colors duration-200">
@@ -63,7 +65,7 @@ const title = `${header} - ${SITE_TITLE}`
                     <div class=" flex gap-2 my-2 flex-wrap">
                       {post.data.tags.map((tag: string) => (
                         <a
-                          href={`/tags/${tag}`}
+                          href={`/tags/${tag}/`}
                           class="text-xs md:text-sm hover:underline underline-offset-2"
                         >
                           #{tag}

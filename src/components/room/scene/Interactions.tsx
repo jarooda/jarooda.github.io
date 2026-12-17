@@ -118,7 +118,7 @@ export default function Interactions({ scene }: { scene: THREE.Object3D }) {
     }
     const { projectId, seeAll } = target.key.userData
     // Sticky notes: a project note opens its detail, the last note goes to the full list page.
-    if (seeAll) window.location.assign("/projects")
+    if (seeAll) window.location.assign("/projects/")
     else openPopup(target.section, undefined, projectId)
   }
 

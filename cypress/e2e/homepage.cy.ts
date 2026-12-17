@@ -4,7 +4,7 @@ import { baseUrl, getElement } from "../helper"
 describe("Homepage", () => {
   beforeEach(() => {
     // The 2D homepage lives at /classic since the 3D room became the homepage.
-    cy.visit("/classic")
+    cy.visit("/classic/")
   })
 
   it("ensure hero text animation is working", () => {
@@ -22,10 +22,10 @@ describe("Homepage", () => {
 
   it("ensure hero links working", () => {
     cy.get(getElement("hero-link-blog")).click({ force: true })
-    cy.url().should("eq", `${baseUrl}/classic#blog`)
+    cy.url().should("eq", `${baseUrl}/classic/#blog`)
 
     cy.get(getElement("hero-link-about")).click({ force: true })
-    cy.url().should("eq", `${baseUrl}/about`)
+    cy.url().should("eq", `${baseUrl}/about/`)
   })
 
   it("ensure first blog showing and working", () => {
@@ -39,7 +39,7 @@ describe("Homepage", () => {
 
   it("ensure discover other posts button is working", () => {
     cy.get(getElement("discover-other-posts")).click({ force: true })
-    cy.url().should("eq", `${baseUrl}/blog`)
+    cy.url().should("eq", `${baseUrl}/blog/`)
   })
 
   it("check for techstack canvas element", () => {

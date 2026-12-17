@@ -3,5 +3,5 @@
 User-agent: *
 Disallow: /404.html
 Disallow: /demo/
-Disallow: /collections
-Disallow: /friend-code
+
+Sitemap: https://www.jaluwibowo.id/sitemap-index.xml

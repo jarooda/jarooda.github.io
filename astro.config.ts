@@ -22,9 +22,13 @@ const { SENTRY_DSN, SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT } = loadEnv(
   ""
 )
 
+// Kept out of the sitemap: noindex pages, and /classic, whose canonical is the homepage.
+const SITEMAP_EXCLUDED = /^\/(classic|collections|friend-code|tags\/.+)\/?$/
+
 // https://astro.build/config
 export default defineConfig({
-  site: "https://jaluwibowo.id",
+  // Must be the host that answers directly: jaluwibowo.id redirects to www.
+  site: "https://www.jaluwibowo.id",
 
   // The 3D room was developed under /room before it became the homepage.
   redirects: {
@@ -35,7 +39,9 @@ export default defineConfig({
     icon({ iconDir: "src/assets/icons" }),
     mdx(),
     react(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !SITEMAP_EXCLUDED.test(new URL(page).pathname)
+    }),
     sentry({
       org: SENTRY_ORG,
       project: SENTRY_PROJECT,

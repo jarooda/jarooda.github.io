@@ -40,6 +40,7 @@ const config = {
 
 <script is:inline define:vars={{ config }}>
   ;(function () {
+    if (window.__roomGate === "static") return
     var splash = document.getElementById("room-splash")
     var bar = document.getElementById("room-splash-bar")
     var status = document.getElementById("room-splash-status")

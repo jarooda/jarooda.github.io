@@ -45,7 +45,7 @@ const restPosts = newestPosts.slice(1)
               {
                 firstPost.data.tags.map((tag: string) => (
                   <a
-                    href={`/tags/${tag}`}
+                    href={`/tags/${tag}/`}
                     class="text-xs md:text-sm hover:underline underline-offset-2"
                   >
                     #{tag}
@@ -69,7 +69,7 @@ const restPosts = newestPosts.slice(1)
               <div class="flex gap-2 my-2 flex-wrap">
                 {post.data.tags.map((tag: string) => (
                   <a
-                    href={`/tags/${tag}`}
+                    href={`/tags/${tag}/`}
                     class="text-xs md:text-sm hover:underline underline-offset-2"
                   >
                     #{tag}
@@ -81,7 +81,7 @@ const restPosts = newestPosts.slice(1)
         }
         <content class="text-md md:text-xl mt-2 flex justify-end gap-2 w-full">
           <Anchor
-            href="/blog"
+            href="/blog/"
             icon="mdi:chevron-double-right"
             test="discover-other-posts">Discover Other Posts</Anchor
           >

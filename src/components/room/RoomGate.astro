@@ -2,7 +2,9 @@
 // Layer 1 of the slow-connection fallback (decision 2): runs in <head> before first paint and
 // sends the visitor to the classic site when the room cannot or should not load.
 // Order: ?view= override → manual choice (localStorage) → fallback earlier in this visit
-// (sessionStorage) → WebGL2 support → Network Information API (Chromium only).
+// (sessionStorage) → crawler → WebGL2 support → Network Information API (Chromium only).
+// Crawlers stay here: Googlebot has no WebGL, and redirecting it would drop the homepage from search.
+// They get the same HTML, with RoomContent shown instead of the 3D scene.
 import { CLASSIC_URL, EXPERIENCE_KEY, FALLBACK_KEY } from "../../utils/experience"
 ---
 
@@ -51,6 +53,12 @@ import { CLASSIC_URL, EXPERIENCE_KEY, FALLBACK_KEY } from "../../utils/experienc
     if (choice === "classic") return toClassic()
     var chosenRoom = choice === "room"
     if (!chosenRoom && read("sessionStorage", fallbackKey)) return toClassic()
+
+    if (/bot\b|crawler|spider|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)) {
+      document.documentElement.classList.add("room-static")
+      window.__roomGate = "static"
+      return
+    }
 
     var webgl2 = false
     try {

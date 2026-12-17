@@ -35,12 +35,23 @@ const calculateMarginLeft = (depth: number) => {
 }
 
 const isEnglish = tags.includes('english')
+const lang = isEnglish ? 'en' : 'id'
+// Absolute, with the trailing slash the pages are served at, so hreflang matches the canonicals.
+const translationURL = otherUrl && new URL(otherUrl.replace(/\/?$/, '/'), Astro.site)
 ---
 
-<html lang="en">
+<html lang={lang}>
   <head>
     <link href="/themes/prism.css" rel="stylesheet" />
 		<BaseHead title={ headerTitle } description={description} image={ metaImage || heroImage } />
+    {
+      translationURL && (
+        <>
+          <link rel="alternate" hreflang={lang} href={new URL(Astro.url.pathname, Astro.site)} />
+          <link rel="alternate" hreflang={isEnglish ? 'id' : 'en'} href={translationURL} />
+        </>
+      )
+    }
     <BlogHead />
     <ClientRouter />
 	</head>
@@ -58,7 +69,7 @@ const isEnglish = tags.includes('english')
             <div class=" flex justify-center gap-2 my-2">
               {
                 tags.map((tag: string) => (
-                  <a href={ `/tags/${ tag }` } class="text-xs md:text-sm hover:underline underline-offset-2">
+                  <a href={ `/tags/${ tag }/` } class="text-xs md:text-sm hover:underline underline-offset-2">
                     #{ tag }
                   </a>
                 ))
@@ -84,7 +95,7 @@ const isEnglish = tags.includes('english')
                   <div class=" flex gap-1 items-center">
                     <p>✨</p>
                     <a
-                      href={ otherUrl }
+                      href={ translationURL?.pathname }
                       class=" text-sm md:text-base text-green-900 dark:text-green-700 font-semibold underline underline-offset-2 hover:text-green-700 dark:hover:text-green-500"
                     >🇬🇧 Read in English</a>
                     <p>✨</p>
@@ -96,7 +107,7 @@ const isEnglish = tags.includes('english')
                   <div class=" flex gap-1 items-center">
                     <p>✨</p>
                     <a
-                      href={ otherUrl }
+                      href={ translationURL?.pathname }
                       class=" text-sm md:text-base text-green-900 dark:text-green-700 font-semibold underline underline-offset-2 hover:text-green-700 dark:hover:text-green-500"
                     >🇮🇩 Read in Indonesian</a>
                     <p>✨</p>
