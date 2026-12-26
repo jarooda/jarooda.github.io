@@ -65,9 +65,7 @@ export default defineConfig({
 
   vite: {
     plugins: [
-      tailwindcss({
-        applyBaseStyles: false
-      })
+      tailwindcss()
     ],
     build: {
       sourcemap: true,

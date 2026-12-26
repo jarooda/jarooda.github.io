@@ -68,9 +68,9 @@ export function githubLoader(options: GitHubLoaderOptions): Loader {
       // Initialize markdown processor from the configured `markdown.processor`
       // so the remark/rehype plugins in astro.config.ts are applied.
       if (!markdownProcessor) {
-        const { markdown } = context.config;
+        const { markdown, image } = context.config;
         markdownProcessor = await markdown.processor.createRenderer({
-          image: markdown.image,
+          image,
           syntaxHighlight: markdown.syntaxHighlight,
           shikiConfig: markdown.shikiConfig,
           gfm: markdown.gfm,
