@@ -8,6 +8,7 @@
     "start": "astro dev",
     "stop": "astro dev stop",
     "build": "SENTRY_LOG_LEVEL=error astro build",
+    "build-local": "astro build --no-sentry-upload",
     "preview": "astro build && astro preview",
     "astro": "astro",
     "cypress:run": "cypress run",
