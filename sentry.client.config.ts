@@ -1,9 +1,10 @@
 import * as Sentry from "@sentry/astro"
 
 Sentry.init({
-  // DSN should be set via PUBLIC_SENTRY_DSN environment variable
-  // or configure it here directly
-  
+  // Needs the PUBLIC_ prefix to reach the browser; without a DSN nothing is sent
+  dsn: import.meta.env.PUBLIC_SENTRY_DSN,
+  enabled: import.meta.env.PROD,
+
   // Performance Monitoring
   tracesSampleRate: 1.0, // Adjust this value in production
   

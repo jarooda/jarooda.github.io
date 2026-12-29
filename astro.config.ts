@@ -16,7 +16,7 @@ import { autolinkConfig } from "./src/utils/rehype-auto-link"
 import tailwindcss from "@tailwindcss/vite"
 
 const nodeEnv = process.env.NODE_ENV || "development"
-const { SENTRY_DSN, SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT } = loadEnv(
+const { SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT } = loadEnv(
   nodeEnv,
   process.cwd(),
   ""
