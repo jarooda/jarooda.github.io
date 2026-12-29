@@ -22,6 +22,9 @@ const { SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT } = loadEnv(
   ""
 )
 
+// Set by `pnpm build-local`, so local builds don't send source maps or releases to Sentry.
+const skipSentryUpload = process.argv.includes("--no-sentry-upload")
+
 // Kept out of the sitemap: noindex pages, and /classic, whose canonical is the homepage.
 const SITEMAP_EXCLUDED = /^\/(classic|collections|friend-code|tags\/.+)\/?$/
 
@@ -46,6 +49,10 @@ export default defineConfig({
       org: SENTRY_ORG,
       project: SENTRY_PROJECT,
       authToken: SENTRY_AUTH_TOKEN,
+      sourcemaps: { upload: !skipSentryUpload },
+      release: skipSentryUpload
+        ? { create: false, finalize: false, setCommits: false }
+        : undefined,
       telemetry: false
     })
   ],
