@@ -75,6 +75,8 @@ const theme = {
           html.classList.add("dark")
           localStorage.setItem("theme", "dark")
         }
+
+        document.dispatchEvent(new CustomEvent("theme-change"))
       }
     }
 
